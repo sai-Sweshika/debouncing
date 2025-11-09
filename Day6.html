@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>document</title>
+</head>
+<body style="font-family: Arial; text-align:center; margin-top:40px;">
+
+  <h2>Simple Weather Checker</h2>
+
+
+  <input type="text" id="city" placeholder="Enter city name" />
+  <button onclick="getWeather()">Get Weather</button>
+
+  <h3 id="output"></h3>
+
+  <script>
+    async function getWeather() {
+
+      let cityName = document.getElementById("city").value;
+      let output = document.getElementById("output");
+
+      
+      if (cityName === "") {
+        output.innerHTML = "Please enter a city name!";
+        return;
+      }
+
+      try {
+        let geoUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${cityName}`;
+        let geoResponse = await fetch(geoUrl);   
+        let geoData = await geoResponse.json();  
+
+        let lat = geoData?.results?.[0]?.latitude;
+        let lon = geoData?.results?.[0]?.longitude;
+
+        if (!lat || !lon) {
+          throw new Error("City not found! Try again.");
+        }
+
+       
+        let weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`;
+        let weatherResponse = await fetch(weatherUrl);
+        let weatherData = await weatherResponse.json();
+
+       
+        let temp = weatherData?.current_weather?.temperature;
+        let wind = weatherData?.current_weather?.windspeed;
+
+        
+        output.innerHTML = `
+           City: ${cityName} <br>
+           Temperature: ${temp} °C <br>
+           Wind Speed: ${wind} m/s
+        `;
+
+      } catch (error) {
+        console.log("Error details:", error);
+        output.innerHTML = " " + error.message;
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>document</title>
+</head>
+<body>
+  <h2>Search Fruit</h2>
+  <input type="text" id="search" placeholder="Type a fruit name..." />
+  <p id="result"></p>
+
+  <script>
+    const fruits = ["apple", "banana", "pineApple","mango", "orange", "grape"];
+
+    function logger(type) {
+      return function (msg) {
+        console.log(`[${type}] - ${msg}`);
+      };
+    }
+    const log = logger("INFO");
+
+    function debounce(func, delay) {
+      let timer;
+      return function (value) {
+        clearTimeout(timer);
+        timer = setTimeout(() => func(value), delay);
+      };
+    }
+
+    function searchFruit(query) {
+      return new Promise((resolve) => {
+        setTimeout(() => {
+          const result = fruits.filter(f => f.includes(query.toLowerCase()));
+          resolve(result);
+        }, 500);
+      });
+    }
+    function handleSearch(value) {
+      if (value === "") {
+        document.getElementById("result").innerText = "";
+        return;
+      }
+
+      searchFruit(value)
+        .then(res => {
+          const text = res.length ? res.join(", ") : "No fruits found";
+          document.getElementById("result").innerText = text;
+          log("Search completed!");
+        });
+    }
+
+    const debouncedSearch = debounce(handleSearch, 400);
+
+    document.getElementById("search").addEventListener("input", (e) => {
+      debouncedSearch(e.target.value);
+    });
+  </script>
+</body>
+</html>

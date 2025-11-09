@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let number = 4; 
+let attempts = 3; 
+
+while (attempts > 0) {
+  let input = prompt("Enter a number:");
+
+  
+  input = Number(input);
+
+  if (input === number) {
+    console.log("🎉 Congratulations! You guessed it right!");
+    break;
+  } else if (input < number) {
+    console.log("It is too low!");
+  } else if (input > number) {
+    console.log("It is too high!");
+  } else {
+    console.log("Invalid input!");
+  }
+
+  attempts--;
+
+  if (attempts > 0) {
+    console.log(`${attempts} attempts left.`);
+  } else {
+    console.log("your attempts are finished! Better luck next time!");
+  }
+}
+
+    </script>
+</body>
+</html>
+
